@@ -1,0 +1,6 @@
+sentence,words,entropy_bits,verdict,trial_id
+"THOMAS WHITE , and JOHN NEWBALL HEPBURN , were indicted for an unnatural crime .",12,3.584962500721156,False,t18101205-1
+"WHITE, GUILTY - DEATH , aged 16.",4,2.0,True,t18101205-1
+"HEPBURN, GUILTY - DEATH , aged 42.",4,2.0,True,t18101205-1
+"First Middlesex jury, before Mr.",5,2.321928094887362,False,t18101205-1
+Justice Grose.,2,1.0,False,t18101205-1

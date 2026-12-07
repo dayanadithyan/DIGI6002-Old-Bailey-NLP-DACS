@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this code or its outputs, please cite it as below, and also cite the source data (Howard 2017)."
+type: software
+title: "The vanishing record: silence in Old Bailey same-sex trials, 1674–1913"
+abstract: >-
+  A reproducible pipeline and two Jupyter notebooks that parse the Old Bailey Online
+  bulk TEI-XML (197,751 trials, 1674–1913), select same-sex offence trials through the
+  court's offence tags and a keyword lexicon, and measure how the printed Proceedings
+  fell silent about them: printed testimony, report length, omission notices,
+  typographic redaction and euphemism. Guilty pleas are controlled for by comparing
+  with trials that had a not-guilty plea in the same period. The measurements are
+  also exported as 3D-printable objects.
+authors:
+  - family-names: Surendranathan
+    given-names: Dayan
+version: "1.0.0"
+date-released: "2026-12-07"
+license: MIT
+keywords:
+  - Old Bailey
+  - digital humanities
+  - history of sexuality
+  - archival silence
+  - text mining
+  - TEI-XML
+  - data physicalisation
+references:
+  - type: dataset
+    title: "Old Bailey Online XML Data"
+    authors:
+      - family-names: Howard
+        given-names: Sharon
+    year: 2017
+    publisher:
+      name: "University of Sheffield"
+    doi: "10.15131/shef.data.4775434.v2"
+    license: CC-BY-NC-4.0
+  - type: article
+    title: "The Old Bailey Proceedings, 1674–1913: text mining for evidence of court behavior"
+    authors:
+      - family-names: Hitchcock
+        given-names: Tim
+      - family-names: Turkel
+        given-names: William J.
+    year: 2016
+    journal: "Law and History Review"
+    volume: 34
+    issue: 4

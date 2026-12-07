@@ -1,0 +1,16 @@
+# Minimum versions. For the exact environment the outputs were made with, use
+# requirements-lock.txt (Python 3.12.10):  pip install -r requirements-lock.txt
+requests>=2.31
+lxml>=4.9
+pandas>=2.0
+pyarrow>=14
+numpy>=1.24
+scipy>=1.11
+matplotlib>=3.7
+tabulate>=0.9
+ipykernel>=6.0
+# notebooks/02_silence_analysis.ipynb, section 10 (3D-printed objects)
+trimesh>=4.0
+shapely>=2.0
+manifold3d>=2.3
+mapbox_earcut>=1.0

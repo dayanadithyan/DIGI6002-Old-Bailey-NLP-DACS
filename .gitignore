@@ -1,0 +1,17 @@
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Large or rebuildable data: fetch with scripts/01_download.py, rebuild with scripts/02_parse.py.
+# Provenance and checksums are in data/README.md and datapackage.json.
+data/raw/
+data/processed/
+data/sample/
+
+# Keep data/annotations/: hand-coded files cannot be rebuilt.
+
+# Editor settings
+.vscode/

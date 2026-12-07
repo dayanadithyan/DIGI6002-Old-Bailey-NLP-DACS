@@ -1,0 +1,3059 @@
+{
+  "profile": "data-package",
+  "name": "oldbailey-vanishing-record",
+  "version": "1.0.0",
+  "title": "The vanishing record: silence in Old Bailey same-sex trials, 1674–1913",
+  "description": "Processed table and analysis outputs; see README.md and CITATION.cff.",
+  "created": "2026-12-07",
+  "licenses": [
+    {
+      "name": "CC-BY-NC-4.0",
+      "path": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "title": "Creative Commons Attribution-NonCommercial 4.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Old Bailey Online XML Data (Howard 2017), University of Sheffield",
+      "path": "https://doi.org/10.15131/shef.data.4775434.v2"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Dayan Surendranathan",
+      "role": "author"
+    }
+  ],
+  "keywords": [
+    "Old Bailey",
+    "archival silence",
+    "history of sexuality",
+    "text mining"
+  ],
+  "resources": [
+    {
+      "name": "data-raw-oldbailey.zip",
+      "path": "data/raw/oldbailey.zip",
+      "description": "Bulk download of the Old Bailey Online TEI-XML, as published (Howard 2017)",
+      "mediatype": "application/zip",
+      "bytes": 326259415,
+      "hash": "sha256:60d1e3b889089d0b47c933cf24b8db62838ab0fec793569bf516173a12622ca0",
+      "licenses": [
+        {
+          "name": "CC-BY-NC-4.0",
+          "path": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "title": "Source licence (data/raw/licence.txt)"
+        }
+      ]
+    },
+    {
+      "name": "data-processed-trials.parquet",
+      "path": "data/processed/trials.parquet",
+      "description": "One row per trial account (197,751 trials, 1674–1913), parsed from the bulk TEI-XML",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 353413979,
+      "hash": "sha256:0ae6af01eade788a99e008743ae1da90da045937acd987559ab84e28c1940ee3",
+      "format": "parquet",
+      "schema": {
+        "fields": [
+          {
+            "name": "trial_id",
+            "type": "string",
+            "description": "Old Bailey Online reference for the trial, e.g. t17260420-64 (t + session date YYYYMMDD + number)"
+          },
+          {
+            "name": "date",
+            "type": "string",
+            "description": "Session date, YYYYMMDD"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the session"
+          },
+          {
+            "name": "offence_cats",
+            "type": "string",
+            "description": "Offence categories assigned by the Old Bailey Online project, semicolon-separated"
+          },
+          {
+            "name": "offence_subcats",
+            "type": "string",
+            "description": "Offence subcategories assigned by the Old Bailey Online project, semicolon-separated"
+          },
+          {
+            "name": "verdict_cats",
+            "type": "string",
+            "description": "Verdict categories (guilty, notGuilty, specialVerdict, miscVerdict), semicolon-separated"
+          },
+          {
+            "name": "verdict_subcats",
+            "type": "string",
+            "description": "Verdict subcategories, semicolon-separated; pleadedGuilty and pleadedPartGuilty mark guilty pleas"
+          },
+          {
+            "name": "punishment_cats",
+            "type": "string",
+            "description": "Punishment categories, from the trial and the separate punishment summaries, semicolon-separated"
+          },
+          {
+            "name": "punishment_subcats",
+            "type": "string",
+            "description": "Punishment subcategories, semicolon-separated"
+          },
+          {
+            "name": "def_genders",
+            "type": "string",
+            "description": "Recorded gender of each named defendant (male, female, indeterminate, unknown), semicolon-separated"
+          },
+          {
+            "name": "vic_genders",
+            "type": "string",
+            "description": "Recorded gender of each named victim, semicolon-separated"
+          },
+          {
+            "name": "n_defendants",
+            "type": "integer",
+            "description": "Number of tagged defendant names"
+          },
+          {
+            "name": "name_tokens",
+            "type": "string",
+            "description": "Lower-case words inside tagged personal names, space-separated (used to keep names out of word lists)"
+          },
+          {
+            "name": "word_count",
+            "type": "integer",
+            "description": "Whitespace-separated tokens in the printed trial text"
+          },
+          {
+            "name": "text",
+            "type": "string",
+            "description": "Full printed text of the trial, whitespace-normalised"
+          },
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "Decade of the session (year rounded down to a multiple of 10)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-analysis-figures-fig1_cases_by_decade.png",
+      "path": "outputs/analysis/figures/fig1_cases_by_decade.png",
+      "description": "Core trials per decade by lens",
+      "mediatype": "image/png",
+      "bytes": 50447,
+      "hash": "sha256:0f53eaf8d67f5cd22811d217e37c3edac8de350adf895121792862aa008e3edc"
+    },
+    {
+      "name": "outputs-analysis-figures-fig2_verdicts_by_period.png",
+      "path": "outputs/analysis/figures/fig2_verdicts_by_period.png",
+      "description": "Verdicts in tagged trials per period",
+      "mediatype": "image/png",
+      "bytes": 80721,
+      "hash": "sha256:53c4608c1a932085bae2923c46fe056b2d09237640b1a8513480dd6deea5c9e2"
+    },
+    {
+      "name": "outputs-analysis-figures-fig3_median_words.png",
+      "path": "outputs/analysis/figures/fig3_median_words.png",
+      "description": "Median printed words per decade",
+      "mediatype": "image/png",
+      "bytes": 123329,
+      "hash": "sha256:f098503f38fcb988f6932533005beb0f6301bea82c555499a38f72e8471894c1"
+    },
+    {
+      "name": "outputs-analysis-figures-fig3_short_share.png",
+      "path": "outputs/analysis/figures/fig3_short_share.png",
+      "description": "Share of short records per decade",
+      "mediatype": "image/png",
+      "bytes": 133213,
+      "hash": "sha256:49b101baa1e88e83683f6cdd424aad5b51c5d40f820673271210e24acda07e52"
+    },
+    {
+      "name": "outputs-analysis-figures-fig4_length_ratio.png",
+      "path": "outputs/analysis/figures/fig4_length_ratio.png",
+      "description": "Printed length of core trials relative to all trials",
+      "mediatype": "image/png",
+      "bytes": 69599,
+      "hash": "sha256:70520c007519334f8a95e1bc28dc89de1e09ead177b8895930a7461ba1d7a3b4"
+    },
+    {
+      "name": "outputs-analysis-figures-fig5_vocabulary.png",
+      "path": "outputs/analysis/figures/fig5_vocabulary.png",
+      "description": "Lexicon strands used per period",
+      "mediatype": "image/png",
+      "bytes": 149573,
+      "hash": "sha256:5035a6b79b0f468f9b9dafb479582f78c0480b221d7f5aba00c7d965ca62afae"
+    },
+    {
+      "name": "outputs-analysis-figures-fig6_logodds_tagged_vs_other_sexual-offence_trials.png",
+      "path": "outputs/analysis/figures/fig6_logodds_tagged_vs_other_sexual-offence_trials.png",
+      "description": "Distinctive words vs other sexual-offence trials",
+      "mediatype": "image/png",
+      "bytes": 137206,
+      "hash": "sha256:6b8b766ab10a9f3518b1e75190130bd5275236fb5c7f7257ab89548c7892e695"
+    },
+    {
+      "name": "outputs-analysis-figures-fig6_logodds_tagged_vs_random_trials.png",
+      "path": "outputs/analysis/figures/fig6_logodds_tagged_vs_random_trials.png",
+      "description": "Distinctive words vs random trials",
+      "mediatype": "image/png",
+      "bytes": 134083,
+      "hash": "sha256:126ac52ccc48a748bbf7832d7688b491a82f30c3e0fb30c7793a6285e32b0a4f"
+    },
+    {
+      "name": "outputs-analysis-kwic.csv",
+      "path": "outputs/analysis/kwic.csv",
+      "description": "Every lexicon hit in the core set, with context",
+      "mediatype": "text/csv",
+      "bytes": 385199,
+      "hash": "sha256:72dcdfb077782e154fe0ff2101f6f88d341ab8cd905018041492e98f4e90657b",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "trial_id",
+            "type": "string",
+            "description": "Old Bailey Online reference for the trial, e.g. t17260420-64 (t + session date YYYYMMDD + number)"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the session"
+          },
+          {
+            "name": "lens",
+            "type": "string",
+            "description": "How the trial entered the core set: both, tagged_only (court offence code only) or keyword_only (lexicon only)"
+          },
+          {
+            "name": "strand",
+            "type": "string",
+            "description": "Lexicon strand that matched (direct, molly, euphemism, indecency, blackmail, censorship); see scripts/lexicon.py"
+          },
+          {
+            "name": "match",
+            "type": "string",
+            "description": "Text matched by the lexicon pattern"
+          },
+          {
+            "name": "context",
+            "type": "string",
+            "description": "Matched text with about 60 characters either side; the match is in [[double brackets]]"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-analysis-review_sheet.csv",
+      "path": "outputs/analysis/review_sheet.csv",
+      "description": "Keyword-only cases for hand coding (fill include with y/n)",
+      "mediatype": "text/csv",
+      "bytes": 116920,
+      "hash": "sha256:9030a3279e04ab79aa1d777ce426fc0c56950eacc0868d538fc32df8605c1ea7",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "trial_id",
+            "type": "string",
+            "description": "Old Bailey Online reference for the trial, e.g. t17260420-64 (t + session date YYYYMMDD + number)"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the session"
+          },
+          {
+            "name": "offence_subcats",
+            "type": "string",
+            "description": "Offence subcategories assigned by the Old Bailey Online project, semicolon-separated"
+          },
+          {
+            "name": "def_genders",
+            "type": "string",
+            "description": "Recorded gender of each named defendant (male, female, indeterminate, unknown), semicolon-separated"
+          },
+          {
+            "name": "vic_genders",
+            "type": "string",
+            "description": "Recorded gender of each named victim, semicolon-separated"
+          },
+          {
+            "name": "blackmail",
+            "type": "boolean",
+            "description": "True when the trial matches the blackmail pattern (threat or accusation near a sodomy term, or an extortion code)"
+          },
+          {
+            "name": "snippets",
+            "type": "string",
+            "description": "Up to three keyword-in-context snippets, separated by |"
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Link to the trial on www.oldbaileyonline.org"
+          },
+          {
+            "name": "include",
+            "type": "number",
+            "description": "Left blank for hand coding: y keeps the case, n drops it as a false positive"
+          },
+          {
+            "name": "notes",
+            "type": "number",
+            "description": "Left blank for the coder's notes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-analysis-summary.md",
+      "path": "outputs/analysis/summary.md",
+      "description": "Headline numbers from notebooks/01_oldbailey_analysis.ipynb",
+      "mediatype": "text/markdown",
+      "bytes": 1071,
+      "hash": "sha256:2ef38ff04b7d60e6762551d6d53819c1fefc5a8de64521937422de4aa10e430c"
+    },
+    {
+      "name": "outputs-analysis-tables-blackmail_cases.csv",
+      "path": "outputs/analysis/tables/blackmail_cases.csv",
+      "description": "Trials matching the blackmail pattern",
+      "mediatype": "text/csv",
+      "bytes": 8846,
+      "hash": "sha256:64d32b4b6e5da1539fefbe5a0718d382d032b8aa82728de8285ddc280f66c992",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "trial_id",
+            "type": "string",
+            "description": "Old Bailey Online reference for the trial, e.g. t17260420-64 (t + session date YYYYMMDD + number)"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the session"
+          },
+          {
+            "name": "first_code",
+            "type": "string",
+            "description": "First offence subcategory the court assigned"
+          },
+          {
+            "name": "verdict",
+            "type": "string",
+            "description": "True when the sentence contains the verdict"
+          },
+          {
+            "name": "word_count",
+            "type": "integer",
+            "description": "Whitespace-separated tokens in the printed trial text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-analysis-tables-cases_by_decade_lens.csv",
+      "path": "outputs/analysis/tables/cases_by_decade_lens.csv",
+      "description": "Core trials per decade by lens",
+      "mediatype": "text/csv",
+      "bytes": 338,
+      "hash": "sha256:496c5cd158839466d6766944494511d04ce0fc15119a1bd8b21443a1951aea29",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "Decade of the session (year rounded down to a multiple of 10)"
+          },
+          {
+            "name": "both",
+            "type": "integer",
+            "description": "Trials found by both lenses (court tag and lexicon)"
+          },
+          {
+            "name": "tagged_only",
+            "type": "integer",
+            "description": "Trials found by the court's offence tag only"
+          },
+          {
+            "name": "keyword_only",
+            "type": "integer",
+            "description": "Trials found by the lexicon only"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-analysis-tables-core_cases.csv",
+      "path": "outputs/analysis/tables/core_cases.csv",
+      "description": "The core analysis set: one row per same-sex offence trial, with lens and lexicon counts (n_<strand>)",
+      "mediatype": "text/csv",
+      "bytes": 209760,
+      "hash": "sha256:becb792e250861e26199cfed543d4e3bf1578744bbcdba53ee6ed4e5de30f942",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "trial_id",
+            "type": "string",
+            "description": "Old Bailey Online reference for the trial, e.g. t17260420-64 (t + session date YYYYMMDD + number)"
+          },
+          {
+            "name": "date",
+            "type": "integer",
+            "description": "Session date, YYYYMMDD"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the session"
+          },
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "Decade of the session (year rounded down to a multiple of 10)"
+          },
+          {
+            "name": "lens",
+            "type": "string",
+            "description": "How the trial entered the core set: both, tagged_only (court offence code only) or keyword_only (lexicon only)"
+          },
+          {
+            "name": "offence_cats",
+            "type": "string",
+            "description": "Offence categories assigned by the Old Bailey Online project, semicolon-separated"
+          },
+          {
+            "name": "offence_subcats",
+            "type": "string",
+            "description": "Offence subcategories assigned by the Old Bailey Online project, semicolon-separated"
+          },
+          {
+            "name": "verdict_cats",
+            "type": "string",
+            "description": "Verdict categories (guilty, notGuilty, specialVerdict, miscVerdict), semicolon-separated"
+          },
+          {
+            "name": "verdict_subcats",
+            "type": "string",
+            "description": "Verdict subcategories, semicolon-separated; pleadedGuilty and pleadedPartGuilty mark guilty pleas"
+          },
+          {
+            "name": "punishment_cats",
+            "type": "string",
+            "description": "Punishment categories, from the trial and the separate punishment summaries, semicolon-separated"
+          },
+          {
+            "name": "punishment_subcats",
+            "type": "string",
+            "description": "Punishment subcategories, semicolon-separated"
+          },
+          {
+            "name": "def_genders",
+            "type": "string",
+            "description": "Recorded gender of each named defendant (male, female, indeterminate, unknown), semicolon-separated"
+          },
+          {
+            "name": "vic_genders",
+            "type": "string",
+            "description": "Recorded gender of each named victim, semicolon-separated"
+          },
+          {
+            "name": "male_male",
+            "type": "boolean",
+            "description": "True when every recorded defendant and every recorded victim is male"
+          },
+          {
+            "name": "blackmail",
+            "type": "boolean",
+            "description": "True when the trial matches the blackmail pattern (threat or accusation near a sodomy term, or an extortion code)"
+          },
+          {
+            "name": "censored_phrase",
+            "type": "boolean",
+            "description": "True when the text contains a stated-censorship phrase"
+          },
+          {
+            "name": "short_record",
+            "type": "boolean",
+            "description": "True when the printed trial is shorter than the notebook's SHORT_WORDS threshold (100 words)"
+          },
+          {
+            "name": "word_count",
+            "type": "integer",
+            "description": "Whitespace-separated tokens in the printed trial text"
+          },
+          {
+            "name": "n_direct",
+            "type": "integer",
+            "description": "Number of direct-strand lexicon matches in the trial text"
+          },
+          {
+            "name": "n_molly",
+            "type": "integer",
+            "description": "Number of molly-strand lexicon matches in the trial text"
+          },
+          {
+            "name": "n_euphemism",
+            "type": "integer",
+            "description": "Number of euphemism-strand lexicon matches in the trial text"
+          },
+          {
+            "name": "n_indecency",
+            "type": "integer",
+            "description": "Number of indecency-strand lexicon matches in the trial text"
+          },
+          {
+            "name": "n_blackmail",
+            "type": "integer",
+            "description": "Number of blackmail-strand lexicon matches in the trial text"
+          },
+          {
+            "name": "n_censorship",
+            "type": "integer",
+            "description": "Number of censorship-strand lexicon matches in the trial text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-analysis-tables-keyword_only_codes_by_strand.csv",
+      "path": "outputs/analysis/tables/keyword_only_codes_by_strand.csv",
+      "description": "Offence codes of keyword-only cases, by the lexicon strand that selected them",
+      "mediatype": "text/csv",
+      "bytes": 793,
+      "hash": "sha256:2d8a953c5c7a6cbc3ca9675bf404b805d066afe1c6397ebcf73ef3487716bf67",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "first_code",
+            "type": "string",
+            "description": "First offence subcategory the court assigned"
+          },
+          {
+            "name": "direct",
+            "type": "integer",
+            "description": "Trials matching the direct strand (explicit legal and slang terms)"
+          },
+          {
+            "name": "euphemism",
+            "type": "integer",
+            "description": "Trials matching the euphemism strand (phrase-level circumlocutions)"
+          },
+          {
+            "name": "indecency",
+            "type": "integer",
+            "description": "Trials matching the indecency strand (later charge language)"
+          },
+          {
+            "name": "molly",
+            "type": "integer",
+            "description": "Trials matching the molly strand (subculture terms)"
+          },
+          {
+            "name": "total",
+            "type": "integer",
+            "description": "Total trials across strands"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-analysis-tables-logodds_tagged_vs_other_sexual-offence_trials_nostop.csv",
+      "path": "outputs/analysis/tables/logodds_tagged_vs_other_sexual-offence_trials_nostop.csv",
+      "description": "Distinctive words, tagged vs other sexual-offence trials, stopwords removed",
+      "mediatype": "text/csv",
+      "bytes": 81542,
+      "hash": "sha256:0467448314fef1a00fedc25c6fd238270755c50a731c3a3b5c5adede1baac4e3",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "term",
+            "type": "string",
+            "description": "Word compared in the log-odds analysis"
+          },
+          {
+            "name": "z",
+            "type": "number",
+            "description": "Log-odds ratio with informative Dirichlet prior, as a z-score (Monroe et al. 2008); positive = distinctive of the target set"
+          },
+          {
+            "name": "count_target",
+            "type": "integer",
+            "description": "Occurrences in the target set of trials"
+          },
+          {
+            "name": "count_comparison",
+            "type": "integer",
+            "description": "Occurrences in the comparison set of trials"
+          },
+          {
+            "name": "target_doc_freq",
+            "type": "integer",
+            "description": "Number of target trials containing the word"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-analysis-tables-logodds_tagged_vs_random_trials_nostop.csv",
+      "path": "outputs/analysis/tables/logodds_tagged_vs_random_trials_nostop.csv",
+      "description": "Distinctive words, tagged vs random trials, stopwords removed",
+      "mediatype": "text/csv",
+      "bytes": 210804,
+      "hash": "sha256:d782ab10c4ac0bc5c642e176003442d8b772beb4a88230ce0924d66dff9b5bb6",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "term",
+            "type": "string",
+            "description": "Word compared in the log-odds analysis"
+          },
+          {
+            "name": "z",
+            "type": "number",
+            "description": "Log-odds ratio with informative Dirichlet prior, as a z-score (Monroe et al. 2008); positive = distinctive of the target set"
+          },
+          {
+            "name": "count_target",
+            "type": "integer",
+            "description": "Occurrences in the target set of trials"
+          },
+          {
+            "name": "count_comparison",
+            "type": "integer",
+            "description": "Occurrences in the comparison set of trials"
+          },
+          {
+            "name": "target_doc_freq",
+            "type": "integer",
+            "description": "Number of target trials containing the word"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-analysis-tables-punishments_by_period.csv",
+      "path": "outputs/analysis/tables/punishments_by_period.csv",
+      "description": "Punishments in tagged trials per period (columns are period start years)",
+      "mediatype": "text/csv",
+      "bytes": 751,
+      "hash": "sha256:cda73d092c638522b471d466359600da5d687883d52bb33b59c3ee0b916aec23",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "punishment",
+            "type": "string",
+            "description": "Punishment subcategory"
+          },
+          {
+            "name": "1675",
+            "type": "number",
+            "description": "Value for the period starting in 1675"
+          },
+          {
+            "name": "1700",
+            "type": "number",
+            "description": "Value for the period starting in 1700"
+          },
+          {
+            "name": "1725",
+            "type": "number",
+            "description": "Value for the period starting in 1725"
+          },
+          {
+            "name": "1750",
+            "type": "number",
+            "description": "Value for the period starting in 1750"
+          },
+          {
+            "name": "1775",
+            "type": "number",
+            "description": "Value for the period starting in 1775"
+          },
+          {
+            "name": "1800",
+            "type": "number",
+            "description": "Value for the period starting in 1800"
+          },
+          {
+            "name": "1825",
+            "type": "number",
+            "description": "Value for the period starting in 1825"
+          },
+          {
+            "name": "1850",
+            "type": "number",
+            "description": "Value for the period starting in 1850"
+          },
+          {
+            "name": "1875",
+            "type": "number",
+            "description": "Value for the period starting in 1875"
+          },
+          {
+            "name": "1900",
+            "type": "number",
+            "description": "Value for the period starting in 1900"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-analysis-tables-silence_by_decade.csv",
+      "path": "outputs/analysis/tables/silence_by_decade.csv",
+      "description": "Silence measures per decade and group (two header rows: group, then measure)",
+      "mediatype": "text/csv",
+      "bytes": 3307,
+      "hash": "sha256:a833081681e142e187b478c1c659677dd178fe4ff73825576f88aa56d442e799",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "Unnamed: 0",
+            "type": "string"
+          },
+          {
+            "name": "Same-sex offence trials",
+            "type": "string"
+          },
+          {
+            "name": "Same-sex offence trials.1",
+            "type": "string"
+          },
+          {
+            "name": "Same-sex offence trials.2",
+            "type": "string"
+          },
+          {
+            "name": "Same-sex offence trials.3",
+            "type": "string"
+          },
+          {
+            "name": "Other sexual-offence trials",
+            "type": "string"
+          },
+          {
+            "name": "Other sexual-offence trials.1",
+            "type": "string"
+          },
+          {
+            "name": "Other sexual-offence trials.2",
+            "type": "string"
+          },
+          {
+            "name": "Other sexual-offence trials.3",
+            "type": "string"
+          },
+          {
+            "name": "All trials",
+            "type": "string"
+          },
+          {
+            "name": "All trials.1",
+            "type": "string"
+          },
+          {
+            "name": "All trials.2",
+            "type": "string"
+          },
+          {
+            "name": "All trials.3",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-analysis-tables-tagged_unnamed_by_decade.csv",
+      "path": "outputs/analysis/tables/tagged_unnamed_by_decade.csv",
+      "description": "Court-tagged trials whose text uses no lexicon term, per decade",
+      "mediatype": "text/csv",
+      "bytes": 728,
+      "hash": "sha256:d2e821024e1e5d1f40c525832eadc3d4ad2c28bb221b287288a01f7eccd72372",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "Decade of the session (year rounded down to a multiple of 10)"
+          },
+          {
+            "name": "tagged",
+            "type": "integer",
+            "description": "Number of court-tagged trials"
+          },
+          {
+            "name": "no_lexicon_term",
+            "type": "integer",
+            "description": "Court-tagged trials whose text matches no lexicon term"
+          },
+          {
+            "name": "median_words",
+            "type": "number",
+            "description": "Median printed words per trial"
+          },
+          {
+            "name": "share_unnamed",
+            "type": "number",
+            "description": "Share of court-tagged trials whose text matches no lexicon term"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-analysis-tables-verdicts_by_period.csv",
+      "path": "outputs/analysis/tables/verdicts_by_period.csv",
+      "description": "Verdicts in tagged trials per period",
+      "mediatype": "text/csv",
+      "bytes": 229,
+      "hash": "sha256:015a98d2aeaa1654d57bd367e5960420fcf810d09f64823d5703b84d4affdb55",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "period",
+            "type": "integer",
+            "description": "Period label (start year, or start–end years)"
+          },
+          {
+            "name": "guilty",
+            "type": "integer",
+            "description": "Trials with a guilty verdict"
+          },
+          {
+            "name": "miscVerdict",
+            "type": "integer",
+            "description": "Trials with a miscellaneous verdict"
+          },
+          {
+            "name": "notGuilty",
+            "type": "integer",
+            "description": "Trials with a not-guilty verdict"
+          },
+          {
+            "name": "specialVerdict",
+            "type": "integer",
+            "description": "Trials with a special verdict"
+          },
+          {
+            "name": "unrecorded",
+            "type": "integer",
+            "description": "Trials with no recorded verdict"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-analysis-tables-vocabulary_by_period.csv",
+      "path": "outputs/analysis/tables/vocabulary_by_period.csv",
+      "description": "Share of core trials using each lexicon strand, per period",
+      "mediatype": "text/csv",
+      "bytes": 688,
+      "hash": "sha256:f67c5df8c56efc8f6b9e1b6e676ae7d6bd15905766b3c7b0f23d1c25fd849661",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "period",
+            "type": "integer",
+            "description": "Period label (start year, or start–end years)"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "Number of trials"
+          },
+          {
+            "name": "direct",
+            "type": "number",
+            "description": "Trials matching the direct strand (explicit legal and slang terms)"
+          },
+          {
+            "name": "molly",
+            "type": "number",
+            "description": "Trials matching the molly strand (subculture terms)"
+          },
+          {
+            "name": "euphemism",
+            "type": "number",
+            "description": "Trials matching the euphemism strand (phrase-level circumlocutions)"
+          },
+          {
+            "name": "indecency",
+            "type": "number",
+            "description": "Trials matching the indecency strand (later charge language)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-pipeline-figures-fig1_cases_by_decade.png",
+      "path": "outputs/pipeline/figures/fig1_cases_by_decade.png",
+      "description": "Core trials per decade by lens",
+      "mediatype": "image/png",
+      "bytes": 52969,
+      "hash": "sha256:2a0b79fdf02b48814440ce8bf5f34afbc55289b5adab51fa4a774b9c46f5cb4e"
+    },
+    {
+      "name": "outputs-pipeline-figures-fig2_verdicts_by_period.png",
+      "path": "outputs/pipeline/figures/fig2_verdicts_by_period.png",
+      "description": "Verdicts in tagged trials per period",
+      "mediatype": "image/png",
+      "bytes": 80132,
+      "hash": "sha256:3bed433aba43de204ada3e3d6676f4cb396fc8d9189221e8349271e385968603"
+    },
+    {
+      "name": "outputs-pipeline-figures-fig3_censorship_share.png",
+      "path": "outputs/pipeline/figures/fig3_censorship_share.png",
+      "description": "Share of trials with a stated-censorship phrase, per decade",
+      "mediatype": "image/png",
+      "bytes": 55664,
+      "hash": "sha256:aa78076fed26df77f958ced785fae778fa5a9b3bbf3338fbac7074aa0c3fd6bd"
+    },
+    {
+      "name": "outputs-pipeline-figures-fig4_trial_length.png",
+      "path": "outputs/pipeline/figures/fig4_trial_length.png",
+      "description": "Median printed length, core trials vs all trials",
+      "mediatype": "image/png",
+      "bytes": 74784,
+      "hash": "sha256:70f62f3f310d104694e8cae3529159054dd8a041d8e28a7b0e0175d1d88593c7"
+    },
+    {
+      "name": "outputs-pipeline-figures-fig5_vocabulary_by_period.png",
+      "path": "outputs/pipeline/figures/fig5_vocabulary_by_period.png",
+      "description": "Lexicon strands used per period",
+      "mediatype": "image/png",
+      "bytes": 133152,
+      "hash": "sha256:90113e15738be8508a4f587c0f9c9cc150e95618df7cf223bb2cb3f0061d75d7"
+    },
+    {
+      "name": "outputs-pipeline-figures-fig6_logodds_vs_other_sexual.png",
+      "path": "outputs/pipeline/figures/fig6_logodds_vs_other_sexual.png",
+      "description": "Distinctive words vs other sexual-offence trials",
+      "mediatype": "image/png",
+      "bytes": 124342,
+      "hash": "sha256:dfa20ab5b836b4acfaf2f0cd0cf2b09d5b5178e7421e6f33e4ca44ae869dcdff"
+    },
+    {
+      "name": "outputs-pipeline-figures-fig6_logodds_vs_random_trials.png",
+      "path": "outputs/pipeline/figures/fig6_logodds_vs_random_trials.png",
+      "description": "Distinctive words vs random trials",
+      "mediatype": "image/png",
+      "bytes": 119238,
+      "hash": "sha256:b7fb99346bd3e9f7b8052b36ddbd4cf722f677e272da8206627726b4a3b818ee"
+    },
+    {
+      "name": "outputs-pipeline-kwic.csv",
+      "path": "outputs/pipeline/kwic.csv",
+      "description": "Every lexicon hit in the core set, with context",
+      "mediatype": "text/csv",
+      "bytes": 385199,
+      "hash": "sha256:72dcdfb077782e154fe0ff2101f6f88d341ab8cd905018041492e98f4e90657b",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "trial_id",
+            "type": "string",
+            "description": "Old Bailey Online reference for the trial, e.g. t17260420-64 (t + session date YYYYMMDD + number)"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the session"
+          },
+          {
+            "name": "lens",
+            "type": "string",
+            "description": "How the trial entered the core set: both, tagged_only (court offence code only) or keyword_only (lexicon only)"
+          },
+          {
+            "name": "strand",
+            "type": "string",
+            "description": "Lexicon strand that matched (direct, molly, euphemism, indecency, blackmail, censorship); see scripts/lexicon.py"
+          },
+          {
+            "name": "match",
+            "type": "string",
+            "description": "Text matched by the lexicon pattern"
+          },
+          {
+            "name": "context",
+            "type": "string",
+            "description": "Matched text with about 60 characters either side; the match is in [[double brackets]]"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-pipeline-review_sheet.csv",
+      "path": "outputs/pipeline/review_sheet.csv",
+      "description": "Keyword-only cases for hand coding (fill include with y/n)",
+      "mediatype": "text/csv",
+      "bytes": 114728,
+      "hash": "sha256:6a8a78a7c6882d2d206d3160be90d1832ab24f91b9123f1006ab60cb0086c538",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "trial_id",
+            "type": "string",
+            "description": "Old Bailey Online reference for the trial, e.g. t17260420-64 (t + session date YYYYMMDD + number)"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the session"
+          },
+          {
+            "name": "offence_subcats",
+            "type": "string",
+            "description": "Offence subcategories assigned by the Old Bailey Online project, semicolon-separated"
+          },
+          {
+            "name": "def_genders",
+            "type": "string",
+            "description": "Recorded gender of each named defendant (male, female, indeterminate, unknown), semicolon-separated"
+          },
+          {
+            "name": "vic_genders",
+            "type": "string",
+            "description": "Recorded gender of each named victim, semicolon-separated"
+          },
+          {
+            "name": "snippets",
+            "type": "string",
+            "description": "Up to three keyword-in-context snippets, separated by |"
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Link to the trial on www.oldbaileyonline.org"
+          },
+          {
+            "name": "include",
+            "type": "number",
+            "description": "Left blank for hand coding: y keeps the case, n drops it as a false positive"
+          },
+          {
+            "name": "notes",
+            "type": "number",
+            "description": "Left blank for the coder's notes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-pipeline-summary.md",
+      "path": "outputs/pipeline/summary.md",
+      "description": "Headline numbers from scripts/03_analyse.py",
+      "mediatype": "text/markdown",
+      "bytes": 3914,
+      "hash": "sha256:13bed89127e99cbc45783c0b150ba450e22a21a824bcea0c3b070501dca00be5"
+    },
+    {
+      "name": "outputs-pipeline-tables-core_cases.csv",
+      "path": "outputs/pipeline/tables/core_cases.csv",
+      "description": "The core analysis set: one row per same-sex offence trial, with lens and lexicon counts (n_<strand>)",
+      "mediatype": "text/csv",
+      "bytes": 204920,
+      "hash": "sha256:2e7ffe7fe3a8e60bff7288b53fdf9b59be7764acc48d7274e2fbae4b4693ff1c",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "trial_id",
+            "type": "string",
+            "description": "Old Bailey Online reference for the trial, e.g. t17260420-64 (t + session date YYYYMMDD + number)"
+          },
+          {
+            "name": "date",
+            "type": "integer",
+            "description": "Session date, YYYYMMDD"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the session"
+          },
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "Decade of the session (year rounded down to a multiple of 10)"
+          },
+          {
+            "name": "lens",
+            "type": "string",
+            "description": "How the trial entered the core set: both, tagged_only (court offence code only) or keyword_only (lexicon only)"
+          },
+          {
+            "name": "offence_cats",
+            "type": "string",
+            "description": "Offence categories assigned by the Old Bailey Online project, semicolon-separated"
+          },
+          {
+            "name": "offence_subcats",
+            "type": "string",
+            "description": "Offence subcategories assigned by the Old Bailey Online project, semicolon-separated"
+          },
+          {
+            "name": "verdict_cats",
+            "type": "string",
+            "description": "Verdict categories (guilty, notGuilty, specialVerdict, miscVerdict), semicolon-separated"
+          },
+          {
+            "name": "verdict_subcats",
+            "type": "string",
+            "description": "Verdict subcategories, semicolon-separated; pleadedGuilty and pleadedPartGuilty mark guilty pleas"
+          },
+          {
+            "name": "punishment_cats",
+            "type": "string",
+            "description": "Punishment categories, from the trial and the separate punishment summaries, semicolon-separated"
+          },
+          {
+            "name": "punishment_subcats",
+            "type": "string",
+            "description": "Punishment subcategories, semicolon-separated"
+          },
+          {
+            "name": "def_genders",
+            "type": "string",
+            "description": "Recorded gender of each named defendant (male, female, indeterminate, unknown), semicolon-separated"
+          },
+          {
+            "name": "vic_genders",
+            "type": "string",
+            "description": "Recorded gender of each named victim, semicolon-separated"
+          },
+          {
+            "name": "male_male",
+            "type": "boolean",
+            "description": "True when every recorded defendant and every recorded victim is male"
+          },
+          {
+            "name": "blackmail",
+            "type": "boolean",
+            "description": "True when the trial matches the blackmail pattern (threat or accusation near a sodomy term, or an extortion code)"
+          },
+          {
+            "name": "censored",
+            "type": "boolean",
+            "description": "True when the text contains a stated-censorship phrase"
+          },
+          {
+            "name": "word_count",
+            "type": "integer",
+            "description": "Whitespace-separated tokens in the printed trial text"
+          },
+          {
+            "name": "n_defendants",
+            "type": "integer",
+            "description": "Number of tagged defendant names"
+          },
+          {
+            "name": "n_direct",
+            "type": "integer",
+            "description": "Number of direct-strand lexicon matches in the trial text"
+          },
+          {
+            "name": "n_molly",
+            "type": "integer",
+            "description": "Number of molly-strand lexicon matches in the trial text"
+          },
+          {
+            "name": "n_euphemism",
+            "type": "integer",
+            "description": "Number of euphemism-strand lexicon matches in the trial text"
+          },
+          {
+            "name": "n_indecency",
+            "type": "integer",
+            "description": "Number of indecency-strand lexicon matches in the trial text"
+          },
+          {
+            "name": "n_blackmail",
+            "type": "integer",
+            "description": "Number of blackmail-strand lexicon matches in the trial text"
+          },
+          {
+            "name": "n_censorship",
+            "type": "integer",
+            "description": "Number of censorship-strand lexicon matches in the trial text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-pipeline-tables-fig1_cases_by_decade.csv",
+      "path": "outputs/pipeline/tables/fig1_cases_by_decade.csv",
+      "description": "Core trials per decade by lens (values for fig1)",
+      "mediatype": "text/csv",
+      "bytes": 338,
+      "hash": "sha256:496c5cd158839466d6766944494511d04ce0fc15119a1bd8b21443a1951aea29",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "Decade of the session (year rounded down to a multiple of 10)"
+          },
+          {
+            "name": "both",
+            "type": "integer",
+            "description": "Trials found by both lenses (court tag and lexicon)"
+          },
+          {
+            "name": "tagged_only",
+            "type": "integer",
+            "description": "Trials found by the court's offence tag only"
+          },
+          {
+            "name": "keyword_only",
+            "type": "integer",
+            "description": "Trials found by the lexicon only"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-pipeline-tables-fig2_verdicts_by_period.csv",
+      "path": "outputs/pipeline/tables/fig2_verdicts_by_period.csv",
+      "description": "Verdicts in tagged trials per period (values for fig2)",
+      "mediatype": "text/csv",
+      "bytes": 229,
+      "hash": "sha256:015a98d2aeaa1654d57bd367e5960420fcf810d09f64823d5703b84d4affdb55",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "period",
+            "type": "integer",
+            "description": "Period label (start year, or start–end years)"
+          },
+          {
+            "name": "guilty",
+            "type": "integer",
+            "description": "Trials with a guilty verdict"
+          },
+          {
+            "name": "miscVerdict",
+            "type": "integer",
+            "description": "Trials with a miscellaneous verdict"
+          },
+          {
+            "name": "notGuilty",
+            "type": "integer",
+            "description": "Trials with a not-guilty verdict"
+          },
+          {
+            "name": "specialVerdict",
+            "type": "integer",
+            "description": "Trials with a special verdict"
+          },
+          {
+            "name": "unrecorded",
+            "type": "integer",
+            "description": "Trials with no recorded verdict"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-pipeline-tables-fig3_fig4_silence_by_decade.csv",
+      "path": "outputs/pipeline/tables/fig3_fig4_silence_by_decade.csv",
+      "description": "Censorship-phrase share and median length per decade (values for fig3 and fig4)",
+      "mediatype": "text/csv",
+      "bytes": 1115,
+      "hash": "sha256:1825b74b5036729da45ce5ae748d8bff4d3dea85fd16179a489a770fca395fdc",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "Decade of the session (year rounded down to a multiple of 10)"
+          },
+          {
+            "name": "core_trials",
+            "type": "integer",
+            "description": "Core (same-sex) trials in the decade"
+          },
+          {
+            "name": "core_censored_share",
+            "type": "number",
+            "description": "Share of core trials with a stated-censorship phrase"
+          },
+          {
+            "name": "other_sexual_trials",
+            "type": "integer",
+            "description": "Other sexual-offence trials in the decade"
+          },
+          {
+            "name": "other_sexual_censored_share",
+            "type": "number",
+            "description": "Share of other sexual-offence trials with a stated-censorship phrase"
+          },
+          {
+            "name": "core_median_words",
+            "type": "number",
+            "description": "Median printed words, core trials"
+          },
+          {
+            "name": "all_trials_median_words",
+            "type": "number",
+            "description": "Median printed words, all trials"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-pipeline-tables-fig5_vocabulary_by_period.csv",
+      "path": "outputs/pipeline/tables/fig5_vocabulary_by_period.csv",
+      "description": "Share of core trials using each lexicon strand, per period (values for fig5)",
+      "mediatype": "text/csv",
+      "bytes": 710,
+      "hash": "sha256:cb7bfe2df47276bf2a558e7c3293e7f34d9e4e7cc7fcc66dc82bad8fff760d84",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "period",
+            "type": "integer",
+            "description": "Period label (start year, or start–end years)"
+          },
+          {
+            "name": "direct",
+            "type": "number",
+            "description": "Trials matching the direct strand (explicit legal and slang terms)"
+          },
+          {
+            "name": "molly",
+            "type": "number",
+            "description": "Trials matching the molly strand (subculture terms)"
+          },
+          {
+            "name": "euphemism",
+            "type": "number",
+            "description": "Trials matching the euphemism strand (phrase-level circumlocutions)"
+          },
+          {
+            "name": "indecency",
+            "type": "number",
+            "description": "Trials matching the indecency strand (later charge language)"
+          },
+          {
+            "name": "n",
+            "type": "number",
+            "description": "Number of trials"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-pipeline-tables-keyword_only_offence_codes.csv",
+      "path": "outputs/pipeline/tables/keyword_only_offence_codes.csv",
+      "description": "Offence codes the court gave keyword-only cases",
+      "mediatype": "text/csv",
+      "bytes": 528,
+      "hash": "sha256:f51f201795601e107a8fc2cdcc2a49c956a9df827dcc9d2808f7e49cf06ca9e0",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "offence_subcat",
+            "type": "string",
+            "description": "Offence subcategory the court assigned"
+          },
+          {
+            "name": "trials",
+            "type": "integer",
+            "description": "Number of trials"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-pipeline-tables-logodds_core_vs_other_sexual_1720_1789.csv",
+      "path": "outputs/pipeline/tables/logodds_core_vs_other_sexual_1720_1789.csv",
+      "description": "Distinctive words, core vs other sexual-offence trials, 1720–1789",
+      "mediatype": "text/csv",
+      "bytes": 99762,
+      "hash": "sha256:34626c248e325abd8be09b5ee367fd40f4f4379efdf40bd12726ec860a47c3ea",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "term",
+            "type": "string",
+            "description": "Word compared in the log-odds analysis"
+          },
+          {
+            "name": "z",
+            "type": "number",
+            "description": "Log-odds ratio with informative Dirichlet prior, as a z-score (Monroe et al. 2008); positive = distinctive of the target set"
+          },
+          {
+            "name": "count_target",
+            "type": "integer",
+            "description": "Occurrences in the target set of trials"
+          },
+          {
+            "name": "count_comparison",
+            "type": "integer",
+            "description": "Occurrences in the comparison set of trials"
+          },
+          {
+            "name": "target_doc_freq",
+            "type": "integer",
+            "description": "Number of target trials containing the word"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-pipeline-tables-logodds_core_vs_random_trials_1720_1789.csv",
+      "path": "outputs/pipeline/tables/logodds_core_vs_random_trials_1720_1789.csv",
+      "description": "Distinctive words, core vs random trials, 1720–1789",
+      "mediatype": "text/csv",
+      "bytes": 214335,
+      "hash": "sha256:35484ce7a1bc86d1d0a04595f86ac19ed4ca42e2ae7c0b800742ac38f641a339",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "term",
+            "type": "string",
+            "description": "Word compared in the log-odds analysis"
+          },
+          {
+            "name": "z",
+            "type": "number",
+            "description": "Log-odds ratio with informative Dirichlet prior, as a z-score (Monroe et al. 2008); positive = distinctive of the target set"
+          },
+          {
+            "name": "count_target",
+            "type": "integer",
+            "description": "Occurrences in the target set of trials"
+          },
+          {
+            "name": "count_comparison",
+            "type": "integer",
+            "description": "Occurrences in the comparison set of trials"
+          },
+          {
+            "name": "target_doc_freq",
+            "type": "integer",
+            "description": "Number of target trials containing the word"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-pipeline-tables-overlap.csv",
+      "path": "outputs/pipeline/tables/overlap.csv",
+      "description": "Core trials by lens",
+      "mediatype": "text/csv",
+      "bytes": 54,
+      "hash": "sha256:36e296d6d241353d5ee0ecc0e60d732091bda81192735e436f10ffd49ee8e7e6",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "lens",
+            "type": "string",
+            "description": "How the trial entered the core set: both, tagged_only (court offence code only) or keyword_only (lexicon only)"
+          },
+          {
+            "name": "trials",
+            "type": "integer",
+            "description": "Number of trials"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-pipeline-tables-punishments_by_period.csv",
+      "path": "outputs/pipeline/tables/punishments_by_period.csv",
+      "description": "Punishments in tagged trials per period",
+      "mediatype": "text/csv",
+      "bytes": 723,
+      "hash": "sha256:87466bb41049fdd4af1a6d3d0c4e575c5066a2c766a486cdf0ec54adf2b2b25e",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "period",
+            "type": "integer",
+            "description": "Period label (start year, or start–end years)"
+          },
+          {
+            "name": "punishment",
+            "type": "string",
+            "description": "Punishment subcategory"
+          },
+          {
+            "name": "trials",
+            "type": "integer",
+            "description": "Number of trials"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-3d-a2_column_values.csv",
+      "path": "outputs/silence/3d/A2_column_values.csv",
+      "description": "Values encoded in Object A2: share of contested trials with printed testimony per group and decade",
+      "mediatype": "text/csv",
+      "bytes": 4485,
+      "hash": "sha256:bf44c219bd408dd189590413dac5c73482267a8726bf4e29a8a38d3f5ea49631",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Comparison group: Same-sex, Other sexual, Non-sexual (see notebooks/02_silence_analysis.ipynb, section 2)"
+          },
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "Decade of the session (year rounded down to a multiple of 10)"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "Number of trials"
+          },
+          {
+            "name": "testimony",
+            "type": "number",
+            "description": "Share of trials whose printed report includes witness testimony"
+          },
+          {
+            "name": "with_testimony",
+            "type": "integer",
+            "description": "Contested trials with printed testimony (count)"
+          },
+          {
+            "name": "pooled",
+            "type": "boolean",
+            "description": "True where the share is pooled over several decades (same-sex, 1740s-1770s)"
+          },
+          {
+            "name": "share_shown",
+            "type": "number",
+            "description": "Share encoded in the object (pooled where pooled is true)"
+          },
+          {
+            "name": "radius_mm",
+            "type": "number",
+            "description": "Sector radius in millimetres (square-root scaled so area tracks median words)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-3d-a2_multipart-a2_part_0_base_spine_posts.stl",
+      "path": "outputs/silence/3d/A2_multipart/A2_part_0_base_spine_posts.stl",
+      "description": "Object A2 multi-part: base plate, spine and 100% posts",
+      "mediatype": "model/stl",
+      "bytes": 438484,
+      "hash": "sha256:b8fa5cf197b1004b8c0f495d27d03abb413984f7589a2aadc08439f68b17650a"
+    },
+    {
+      "name": "outputs-silence-3d-a2_multipart-a2_part_1_same_sex.stl",
+      "path": "outputs/silence/3d/A2_multipart/A2_part_1_same_sex.stl",
+      "description": "Object A2 multi-part: same-sex sector",
+      "mediatype": "model/stl",
+      "bytes": 108184,
+      "hash": "sha256:b5e756677af1992b01402cd4bf30c01971208499bc66e94b69af52dc7e1ad9a4"
+    },
+    {
+      "name": "outputs-silence-3d-a2_multipart-a2_part_2_other_sexual.stl",
+      "path": "outputs/silence/3d/A2_multipart/A2_part_2_other_sexual.stl",
+      "description": "Object A2 multi-part: other sexual sector",
+      "mediatype": "model/stl",
+      "bytes": 356084,
+      "hash": "sha256:1d38d44cedbbfd4b5cdcea4564a66f56bb9ba5a74441f188e0c9f2a7c91b5940"
+    },
+    {
+      "name": "outputs-silence-3d-a2_multipart-a2_part_3_non_sexual.stl",
+      "path": "outputs/silence/3d/A2_multipart/A2_part_3_non_sexual.stl",
+      "description": "Object A2 multi-part: non-sexual sector",
+      "mediatype": "model/stl",
+      "bytes": 1328984,
+      "hash": "sha256:0665268b6724a062115b9fb8e00d99800f48ee70765f7d79d6f1b6c4df68d69a"
+    },
+    {
+      "name": "outputs-silence-3d-a2_multipart-a2_part_4_labels.stl",
+      "path": "outputs/silence/3d/A2_multipart/A2_part_4_labels.stl",
+      "description": "Object A2 multi-part: text labels (rim names and year inlays)",
+      "mediatype": "model/stl",
+      "bytes": 1891784,
+      "hash": "sha256:1fa501bb239afbfb769294f0a354a90d5ba1d9011342a4d542423951712557ef"
+    },
+    {
+      "name": "outputs-silence-3d-a2_testimony_column.stl",
+      "path": "outputs/silence/3d/A2_testimony_column.stl",
+      "description": "Object A2, the testimony column, single piece",
+      "mediatype": "model/stl",
+      "bytes": 2955384,
+      "hash": "sha256:e83fda4d9b00e2cfdc563048241ee5339cc686e2bd580319fd903f9ba4de48d5"
+    },
+    {
+      "name": "outputs-silence-3d-a3_column_values.csv",
+      "path": "outputs/silence/3d/A3_column_values.csv",
+      "description": "Values encoded in Object A3 (same shares as A2)",
+      "mediatype": "text/csv",
+      "bytes": 4491,
+      "hash": "sha256:b64f233f0d53aec8da6b7e69e6bc4e4cb264066f199a8d7501a030d5b5672b38",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Comparison group: Same-sex, Other sexual, Non-sexual (see notebooks/02_silence_analysis.ipynb, section 2)"
+          },
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "Decade of the session (year rounded down to a multiple of 10)"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "Number of trials"
+          },
+          {
+            "name": "testimony",
+            "type": "number",
+            "description": "Share of trials whose printed report includes witness testimony"
+          },
+          {
+            "name": "with_testimony",
+            "type": "integer",
+            "description": "Contested trials with printed testimony (count)"
+          },
+          {
+            "name": "pooled",
+            "type": "boolean",
+            "description": "True where the share is pooled over several decades (same-sex, 1740s-1770s)"
+          },
+          {
+            "name": "share_shown",
+            "type": "number",
+            "description": "Share encoded in the object (pooled where pooled is true)"
+          },
+          {
+            "name": "radius_mm",
+            "type": "number",
+            "description": "Sector radius in millimetres (square-root scaled so area tracks median words)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-3d-a3_multipart-a3_part_0_base_spine.stl",
+      "path": "outputs/silence/3d/A3_multipart/A3_part_0_base_spine.stl",
+      "description": "Object A3 multi-part: base plate and spine",
+      "mediatype": "model/stl",
+      "bytes": 243084,
+      "hash": "sha256:10a5af31726ca8ce08bfe1d5a63b9549552ad3d8cd9270a05e1a663ce333abba"
+    },
+    {
+      "name": "outputs-silence-3d-a3_multipart-a3_part_1_same_sex.stl",
+      "path": "outputs/silence/3d/A3_multipart/A3_part_1_same_sex.stl",
+      "description": "Object A3 multi-part: same-sex sector",
+      "mediatype": "model/stl",
+      "bytes": 105784,
+      "hash": "sha256:abaf56e63210ae7e3f9b5262c87bb1a77bcc4c8f605f2989a323b97380b6cf02"
+    },
+    {
+      "name": "outputs-silence-3d-a3_multipart-a3_part_2_other_sexual.stl",
+      "path": "outputs/silence/3d/A3_multipart/A3_part_2_other_sexual.stl",
+      "description": "Object A3 multi-part: other sexual sector",
+      "mediatype": "model/stl",
+      "bytes": 305084,
+      "hash": "sha256:02ba01ff0f60c54834e369ed63cc2016b5197d24192bb41eca2cad6027cc58cf"
+    },
+    {
+      "name": "outputs-silence-3d-a3_multipart-a3_part_3_non_sexual.stl",
+      "path": "outputs/silence/3d/A3_multipart/A3_part_3_non_sexual.stl",
+      "description": "Object A3 multi-part: non-sexual sector",
+      "mediatype": "model/stl",
+      "bytes": 2871984,
+      "hash": "sha256:6dcd40bf5dadaaa18ba38fad41b02e7c859bdcf42fd70d9c86f84b9ed4b49992"
+    },
+    {
+      "name": "outputs-silence-3d-a3_multipart-a3_part_4_labels.stl",
+      "path": "outputs/silence/3d/A3_multipart/A3_part_4_labels.stl",
+      "description": "Object A3 multi-part: text labels (rim names and V-cut year inlays)",
+      "mediatype": "model/stl",
+      "bytes": 3067484,
+      "hash": "sha256:db007fcf31d89ce04c6a1d6fa01aa84fefb3e657274009ebf9a07f9d67f54b39"
+    },
+    {
+      "name": "outputs-silence-3d-a3_testimony_column.stl",
+      "path": "outputs/silence/3d/A3_testimony_column.stl",
+      "description": "Object A3, the testimony column with 45° ramps and no posts, prints without supports, single piece",
+      "mediatype": "model/stl",
+      "bytes": 3952684,
+      "hash": "sha256:6d120d1443fc0cd0ca71ed7d809084e9f80c9d04859d78c3b337d6b361653a8c"
+    },
+    {
+      "name": "outputs-silence-3d-a_column_values.csv",
+      "path": "outputs/silence/3d/A_column_values.csv",
+      "description": "Values encoded in Object A: median words per corpus and decade, with sector radius",
+      "mediatype": "text/csv",
+      "bytes": 3370,
+      "hash": "sha256:80c777c6033d701bd20d8307462c738105eeb0eb9ae1f06a468febdfb660d909",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "corpus",
+            "type": "string",
+            "description": "Trial corpus encoded as a sector of Object A"
+          },
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "Decade of the session (year rounded down to a multiple of 10)"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "Number of trials"
+          },
+          {
+            "name": "median_words",
+            "type": "number",
+            "description": "Median printed words per trial"
+          },
+          {
+            "name": "radius_mm",
+            "type": "number",
+            "description": "Sector radius in millimetres (square-root scaled so area tracks median words)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-3d-a_multipart-a_part_0_base_and_core.stl",
+      "path": "outputs/silence/3d/A_multipart/A_part_0_base_and_core.stl",
+      "description": "Object A multi-part: base plate, tab and spine",
+      "mediatype": "model/stl",
+      "bytes": 561084,
+      "hash": "sha256:9ad6f972e949d4af2b6f2b0d84bdaca4c4f5873c1840e28830ef02659b3eb610"
+    },
+    {
+      "name": "outputs-silence-3d-a_multipart-a_part_1_same_sex.stl",
+      "path": "outputs/silence/3d/A_multipart/A_part_1_same_sex.stl",
+      "description": "Object A multi-part: same-sex sectors",
+      "mediatype": "model/stl",
+      "bytes": 160984,
+      "hash": "sha256:9c00abe2a531534cb920b08df789944602ef1be89ab36122a4526c180c45c78d"
+    },
+    {
+      "name": "outputs-silence-3d-a_multipart-a_part_2_rape.stl",
+      "path": "outputs/silence/3d/A_multipart/A_part_2_rape.stl",
+      "description": "Object A multi-part: rape sectors",
+      "mediatype": "model/stl",
+      "bytes": 165984,
+      "hash": "sha256:85394bd6b3b1422f5bb7d8175b5858205deb68235cab3cd71a114fcf4b483718"
+    },
+    {
+      "name": "outputs-silence-3d-a_multipart-a_part_3_extortion.stl",
+      "path": "outputs/silence/3d/A_multipart/A_part_3_extortion.stl",
+      "description": "Object A multi-part: extortion sectors",
+      "mediatype": "model/stl",
+      "bytes": 139384,
+      "hash": "sha256:499000972975a67f4ec1f5f2f9e90b377d880f4f36901817e62b1fdf55c535c3"
+    },
+    {
+      "name": "outputs-silence-3d-a_multipart-a_part_4_theft_baseline.stl",
+      "path": "outputs/silence/3d/A_multipart/A_part_4_theft_baseline.stl",
+      "description": "Object A multi-part: theft (baseline) sectors",
+      "mediatype": "model/stl",
+      "bytes": 171384,
+      "hash": "sha256:b6cb74aff5ba742e5c632a13357563752fefee3e2d854da258e7d4afba49577a"
+    },
+    {
+      "name": "outputs-silence-3d-a_volume_of_voice_column.stl",
+      "path": "outputs/silence/3d/A_volume_of_voice_column.stl",
+      "description": "Object A, single piece (mm)",
+      "mediatype": "model/stl",
+      "bytes": 523284,
+      "hash": "sha256:833f44599b73b145d2b07e9ee626912804635a5c98af4257871242df8d560678"
+    },
+    {
+      "name": "outputs-silence-3d-a_volume_of_voice_column_chamfered.stl",
+      "path": "outputs/silence/3d/A_volume_of_voice_column_chamfered.stl",
+      "description": "Object A with 45° skirt, one body, prints without supports",
+      "mediatype": "model/stl",
+      "bytes": 831784,
+      "hash": "sha256:1d4a2f3bc2e678fe109830d64f27be56f3102f36513830d2dcabf9721605daa3"
+    },
+    {
+      "name": "outputs-silence-3d-a_volume_of_voice_column_skirt.stl",
+      "path": "outputs/silence/3d/A_volume_of_voice_column_skirt.stl",
+      "description": "The 45° skirt alone, for a second material",
+      "mediatype": "model/stl",
+      "bytes": 210984,
+      "hash": "sha256:a45ee50140d425e261b49097745ddfeecf6a254aa2a86536ae00e8d9490ec5c8"
+    },
+    {
+      "name": "outputs-silence-3d-b_type_block_1726_sentences.csv",
+      "path": "outputs/silence/3d/B_type_block_1726_sentences.csv",
+      "description": "Values encoded in the 1726 type block, one row per sentence",
+      "mediatype": "text/csv",
+      "bytes": 3567,
+      "hash": "sha256:cc41b59e242d17e31b8081cf90aef32ba5a605ec7b14825cb01cfbfb633b2156",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "sentence",
+            "type": "string",
+            "description": "One sentence of the trial text"
+          },
+          {
+            "name": "words",
+            "type": "integer",
+            "description": "Words in the sentence"
+          },
+          {
+            "name": "entropy_bits",
+            "type": "number",
+            "description": "Shannon entropy of the sentence's word distribution, in bits"
+          },
+          {
+            "name": "verdict",
+            "type": "boolean",
+            "description": "True when the sentence contains the verdict"
+          },
+          {
+            "name": "trial_id",
+            "type": "string",
+            "description": "Old Bailey Online reference for the trial, e.g. t17260420-64 (t + session date YYYYMMDD + number)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-3d-b_type_block_1726_t17260420-64.stl",
+      "path": "outputs/silence/3d/B_type_block_1726_t17260420-64.stl",
+      "description": "Object B, type block for Gabriel Lawrence, 1726",
+      "mediatype": "model/stl",
+      "bytes": 43084,
+      "hash": "sha256:3a42dea48c7972202c3b764ed6016b70c241e4aead4fcf173865a9e8575340f2"
+    },
+    {
+      "name": "outputs-silence-3d-b_type_block_1810_sentences.csv",
+      "path": "outputs/silence/3d/B_type_block_1810_sentences.csv",
+      "description": "Values encoded in the 1810 type block, one row per sentence",
+      "mediatype": "text/csv",
+      "bytes": 397,
+      "hash": "sha256:7226f928562104c00290bbec79ccd79578dd9831e61e7ca6592ca715388e1e6b",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "sentence",
+            "type": "string",
+            "description": "One sentence of the trial text"
+          },
+          {
+            "name": "words",
+            "type": "integer",
+            "description": "Words in the sentence"
+          },
+          {
+            "name": "entropy_bits",
+            "type": "number",
+            "description": "Shannon entropy of the sentence's word distribution, in bits"
+          },
+          {
+            "name": "verdict",
+            "type": "boolean",
+            "description": "True when the sentence contains the verdict"
+          },
+          {
+            "name": "trial_id",
+            "type": "string",
+            "description": "Old Bailey Online reference for the trial, e.g. t17260420-64 (t + session date YYYYMMDD + number)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-3d-b_type_block_1810_t18101205-1.stl",
+      "path": "outputs/silence/3d/B_type_block_1810_t18101205-1.stl",
+      "description": "Object B, type block for White and Hepburn, 1810",
+      "mediatype": "model/stl",
+      "bytes": 5484,
+      "hash": "sha256:467c73b6a0ce880b67d02adf6cec87e16ce672bdacf1d75bdf16c5289587a252"
+    },
+    {
+      "name": "outputs-silence-3d-c_multipart-c_part_0_body.stl",
+      "path": "outputs/silence/3d/C_multipart/C_part_0_body.stl",
+      "description": "Object C multi-part: body and plinth",
+      "mediatype": "model/stl",
+      "bytes": 93984,
+      "hash": "sha256:6952c524fe3681c910372bd077da838ae4e3e9762acb34215e7fc5e4939bf2a6"
+    },
+    {
+      "name": "outputs-silence-3d-c_multipart-c_part_1_red_voids.stl",
+      "path": "outputs/silence/3d/C_multipart/C_part_1_red_voids.stl",
+      "description": "Object C multi-part: red slot floors",
+      "mediatype": "model/stl",
+      "bytes": 8484,
+      "hash": "sha256:08c04523d1467ff4238d8c9c46a433c70ee01056c65103b9c1bb3b8ea43ef598"
+    },
+    {
+      "name": "outputs-silence-3d-c_multipart-c_part_2_blue_rule.stl",
+      "path": "outputs/silence/3d/C_multipart/C_part_2_blue_rule.stl",
+      "description": "Object C multi-part: blue 100% rule",
+      "mediatype": "model/stl",
+      "bytes": 684,
+      "hash": "sha256:3bdc7917114854c16ff5920b70c18562e7f167b10f9befd78b2e426211432286"
+    },
+    {
+      "name": "outputs-silence-3d-c_multipart-c_part_3_black_type.stl",
+      "path": "outputs/silence/3d/C_multipart/C_part_3_black_type.stl",
+      "description": "Object C multi-part: black decade ticks and date range",
+      "mediatype": "model/stl",
+      "bytes": 75284,
+      "hash": "sha256:58d67cf4cc5de724d25d84cf433d46396a6559eb1072c8c010e516b7bf4d60cf"
+    },
+    {
+      "name": "outputs-silence-3d-c_void_block_values.csv",
+      "path": "outputs/silence/3d/C_void_block_values.csv",
+      "description": "Values encoded in Object C: missing share per decade",
+      "mediatype": "text/csv",
+      "bytes": 1420,
+      "hash": "sha256:e3bc6ea29e19defd9633f964993852a24c086621200ae36f65bad17f809d0486",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "Decade of the session (year rounded down to a multiple of 10)"
+          },
+          {
+            "name": "same_sex_n",
+            "type": "integer",
+            "description": "Number of same-sex trials in the period"
+          },
+          {
+            "name": "same_sex_median",
+            "type": "number",
+            "description": "Median printed words, contested same-sex trials"
+          },
+          {
+            "name": "non_sexual_median",
+            "type": "number",
+            "description": "Median printed words, contested non-sexual trials"
+          },
+          {
+            "name": "ratio",
+            "type": "number",
+            "description": "Ratio of geometric-mean printed length, same-sex ÷ comparison"
+          },
+          {
+            "name": "missing_share",
+            "type": "number",
+            "description": "1 − same-sex median ÷ non-sexual median, clipped to 0–1"
+          },
+          {
+            "name": "cavity_footprint_mm2",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-3d-c_void_relief.stl",
+      "path": "outputs/silence/3d/C_void_relief.stl",
+      "description": "Object C, the void relief: one open slot per decade, single piece",
+      "mediatype": "model/stl",
+      "bytes": 93984,
+      "hash": "sha256:6952c524fe3681c910372bd077da838ae4e3e9762acb34215e7fc5e4939bf2a6"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a2_multipart-a2_part_0_base_spine_posts_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A2_multipart/A2_part_0_base_spine_posts_H2D.stl",
+      "description": "Object A2 multi-part: base plate, spine and 100% posts (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 438484,
+      "hash": "sha256:d456a35e4e70c1ce6911ad0f16a769ecbf1e963713fbfdc4c287c59ec0039ce5"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a2_multipart-a2_part_1_same_sex_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A2_multipart/A2_part_1_same_sex_H2D.stl",
+      "description": "Object A2 multi-part: same-sex sector (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 108184,
+      "hash": "sha256:e1be5f3ea63be1e7ca5523e137bbafa3014e8ece6678410bf73b067542954ec3"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a2_multipart-a2_part_2_other_sexual_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A2_multipart/A2_part_2_other_sexual_H2D.stl",
+      "description": "Object A2 multi-part: other sexual sector (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 356084,
+      "hash": "sha256:78d8eac08fafbab9419196e943cc4f1c49ce246f9063db5e8d71d01d72af6400"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a2_multipart-a2_part_3_non_sexual_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A2_multipart/A2_part_3_non_sexual_H2D.stl",
+      "description": "Object A2 multi-part: non-sexual sector (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 1328984,
+      "hash": "sha256:49d6e1fbb59110c0baa6475c16b66bb131512b5ed09fe7ad2c6f80e14f9fc443"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a2_multipart-a2_part_4_labels_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A2_multipart/A2_part_4_labels_H2D.stl",
+      "description": "Object A2 multi-part: text labels (rim names and year inlays) (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 1891784,
+      "hash": "sha256:7faa69621552e51f65e485794cce1b6e89457860bf48e1d8101e66654fa2b8c8"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a2_testimony_column_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A2_testimony_column_H2D.stl",
+      "description": "Object A2, the testimony column, single piece (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 2955384,
+      "hash": "sha256:cc4113fab9a859ade413d513b4915cf14998f675bf05a307baa6db1e76b7c9e5"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a3_multipart-a3_part_0_base_spine_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A3_multipart/A3_part_0_base_spine_H2D.stl",
+      "description": "Object A3 multi-part: base plate and spine (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 243084,
+      "hash": "sha256:54ebc3ac821036f16218df8c6b8ea1410ab8ee78986c47cc2f91b2b8877791bf"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a3_multipart-a3_part_1_same_sex_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A3_multipart/A3_part_1_same_sex_H2D.stl",
+      "description": "Object A3 multi-part: same-sex sector (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 105784,
+      "hash": "sha256:d79703e1a7ea980367c97f957e4bc3d4d95f3165e6255b9ad579d0cd22ffc296"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a3_multipart-a3_part_2_other_sexual_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A3_multipart/A3_part_2_other_sexual_H2D.stl",
+      "description": "Object A3 multi-part: other sexual sector (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 305084,
+      "hash": "sha256:0cef0adcc62795c2bb05e6dff9a8eaee80e32ea8d2b125c85ada01a1da3d599c"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a3_multipart-a3_part_3_non_sexual_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A3_multipart/A3_part_3_non_sexual_H2D.stl",
+      "description": "Object A3 multi-part: non-sexual sector (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 2871984,
+      "hash": "sha256:1344e10bbb209e16203cadf5eeabc992e54a4ca6c70d49fda1f498c2e78e6cc5"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a3_multipart-a3_part_4_labels_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A3_multipart/A3_part_4_labels_H2D.stl",
+      "description": "Object A3 multi-part: text labels (rim names and V-cut year inlays) (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 3067484,
+      "hash": "sha256:c4d987d5d322d1f7450e10940ea37722fb931271052fcb92d5c98d5d91583d31"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a3_testimony_column_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A3_testimony_column_H2D.stl",
+      "description": "Object A3, the testimony column with 45° ramps and no posts, prints without supports, single piece (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 3952684,
+      "hash": "sha256:3b5c9372c258982655870fbf4d2fc6aef2fa40741571ae3a476a8c8e807d89b7"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a_multipart-a_part_0_base_and_core_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A_multipart/A_part_0_base_and_core_H2D.stl",
+      "description": "Object A multi-part: base plate, tab and spine (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 561084,
+      "hash": "sha256:ebd23abbfbefc284017802794f7691fe4c2fad13a33580783d86195f1d755475"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a_multipart-a_part_1_same_sex_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A_multipart/A_part_1_same_sex_H2D.stl",
+      "description": "Object A multi-part: same-sex sectors (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 160984,
+      "hash": "sha256:cecf015a3b1284c2f4976584f0f2194ec7db2413fb8b62865ba6cb62a27fbb10"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a_multipart-a_part_2_rape_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A_multipart/A_part_2_rape_H2D.stl",
+      "description": "Object A multi-part: rape sectors (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 165984,
+      "hash": "sha256:385c896367753829595dcfdabcef9022b808614e3133b866152a41f33c22f640"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a_multipart-a_part_3_extortion_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A_multipart/A_part_3_extortion_H2D.stl",
+      "description": "Object A multi-part: extortion sectors (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 139384,
+      "hash": "sha256:0b7bf0fe77fcb4542ce2d6e6fd60a61134e5c01e0069a886e05ce60f64dc03a9"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a_multipart-a_part_4_theft_baseline_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A_multipart/A_part_4_theft_baseline_H2D.stl",
+      "description": "Object A multi-part: theft (baseline) sectors (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 171384,
+      "hash": "sha256:c59f633844cb6cd9360197d86f3b6844006887b64dca18824dba114d5a8c9c18"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a_volume_of_voice_column_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A_volume_of_voice_column_H2D.stl",
+      "description": "Object A, single piece (mm) (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 523284,
+      "hash": "sha256:58fb1e4c6d43a8fcb4a29ef78eeac8e89d97c7d97e3bbda102a0fb109c9fee2f"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a_volume_of_voice_column_chamfered_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A_volume_of_voice_column_chamfered_H2D.stl",
+      "description": "Object A with 45° skirt, one body, prints without supports (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 831784,
+      "hash": "sha256:8a55673aacbaf75449de1403d22f86200c0cc7fe7131e6d0f6f844e38ea38940"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-a_volume_of_voice_column_skirt_h2d.stl",
+      "path": "outputs/silence/3d/H2D/A_volume_of_voice_column_skirt_H2D.stl",
+      "description": "The 45° skirt alone, for a second material (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 210984,
+      "hash": "sha256:83962f2f9f83f6ae3345675b5249ff0880998c0b575ed088c49b31575e75a6ed"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-b_type_block_1726_t17260420-64_h2d.stl",
+      "path": "outputs/silence/3d/H2D/B_type_block_1726_t17260420-64_H2D.stl",
+      "description": "Object B, type block for Gabriel Lawrence, 1726 (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 43084,
+      "hash": "sha256:791446e0631f4bf6895486b05301ee0450ea52696f6eb03638832e56f23a6b8d"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-b_type_block_1810_t18101205-1_h2d.stl",
+      "path": "outputs/silence/3d/H2D/B_type_block_1810_t18101205-1_H2D.stl",
+      "description": "Object B, type block for White and Hepburn, 1810 (3x, for the Bambu H2D)",
+      "mediatype": "model/stl",
+      "bytes": 4684,
+      "hash": "sha256:f483c1260af33b29ec8c782d3854d9c12e19f8de2fdc4377832ab1d9bc86f225"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-c_multipart-c_part_0_body_h2d.stl",
+      "path": "outputs/silence/3d/H2D/C_multipart/C_part_0_body_H2D.stl",
+      "description": "Object C multi-part: body and plinth (3x, for the Bambu H2D; laid on its back)",
+      "mediatype": "model/stl",
+      "bytes": 93984,
+      "hash": "sha256:51f99bb0dc01fff18860eefcd3bc8da41e444cf90445190bfaa7f08b28f0e406"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-c_multipart-c_part_1_red_voids_h2d.stl",
+      "path": "outputs/silence/3d/H2D/C_multipart/C_part_1_red_voids_H2D.stl",
+      "description": "Object C multi-part: red slot floors (3x, for the Bambu H2D; laid on its back)",
+      "mediatype": "model/stl",
+      "bytes": 8484,
+      "hash": "sha256:a4a9961d7ff73a8c6de1a9c00b23a15baf9d50ef2eb34d83cc3d79c2e184bf89"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-c_multipart-c_part_2_blue_rule_h2d.stl",
+      "path": "outputs/silence/3d/H2D/C_multipart/C_part_2_blue_rule_H2D.stl",
+      "description": "Object C multi-part: blue 100% rule (3x, for the Bambu H2D; laid on its back)",
+      "mediatype": "model/stl",
+      "bytes": 684,
+      "hash": "sha256:c04a45545dcce8ddc5eeb9f8ffe813edd815799262aaadfb9cf1368ccd43fb85"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-c_multipart-c_part_3_black_type_h2d.stl",
+      "path": "outputs/silence/3d/H2D/C_multipart/C_part_3_black_type_H2D.stl",
+      "description": "Object C multi-part: black decade ticks and date range (3x, for the Bambu H2D; laid on its back)",
+      "mediatype": "model/stl",
+      "bytes": 75284,
+      "hash": "sha256:e8c975966205dd2a16584b6fc3b9c022291fbf3d4561fbdd4e90b386af729415"
+    },
+    {
+      "name": "outputs-silence-3d-h2d-c_void_relief_h2d.stl",
+      "path": "outputs/silence/3d/H2D/C_void_relief_H2D.stl",
+      "description": "Object C, the void relief: one open slot per decade, single piece (3x, for the Bambu H2D; laid on its back)",
+      "mediatype": "model/stl",
+      "bytes": 93984,
+      "hash": "sha256:51f99bb0dc01fff18860eefcd3bc8da41e444cf90445190bfaa7f08b28f0e406"
+    },
+    {
+      "name": "outputs-silence-figures-fig1_testimony_share.png",
+      "path": "outputs/silence/figures/fig1_testimony_share.png",
+      "description": "Share of contested trials with printed testimony, per decade and group",
+      "mediatype": "image/png",
+      "bytes": 184125,
+      "hash": "sha256:ed25d9da10dae30e0a0ebc92ee6807e46df280dc45295425f91ac66eabf1bbe6"
+    },
+    {
+      "name": "outputs-silence-figures-fig1b_testimony_all_vs_contested.png",
+      "path": "outputs/silence/figures/fig1b_testimony_all_vs_contested.png",
+      "description": "Testimony share, all trials vs contested trials",
+      "mediatype": "image/png",
+      "bytes": 176167,
+      "hash": "sha256:105e958fec21a2b67f043e8078c36c1d248c11a4d31625949baa6ec8ec8b560f"
+    },
+    {
+      "name": "outputs-silence-figures-fig2_median_length.png",
+      "path": "outputs/silence/figures/fig2_median_length.png",
+      "description": "Median printed length of contested trials, per decade and group",
+      "mediatype": "image/png",
+      "bytes": 134508,
+      "hash": "sha256:457c3ca78a198cd325233fcc411b23119740216fa7416d90afce56981275daaf"
+    },
+    {
+      "name": "outputs-silence-figures-fig3_change_points.png",
+      "path": "outputs/silence/figures/fig3_change_points.png",
+      "description": "Change-point year for printed testimony per group",
+      "mediatype": "image/png",
+      "bytes": 62592,
+      "hash": "sha256:6b6d972e333d01865539915ceebda1234749f1c01a5544ff8316a342ef2a0b17"
+    },
+    {
+      "name": "outputs-silence-figures-fig4_plea_rate.png",
+      "path": "outputs/silence/figures/fig4_plea_rate.png",
+      "description": "Guilty-plea rate per decade and group",
+      "mediatype": "image/png",
+      "bytes": 90649,
+      "hash": "sha256:5c60ea7569d5dba8a9e6e10b7326526609f0efe2b5794e7aaf8d606ecfa459e5"
+    },
+    {
+      "name": "outputs-silence-figures-fig5_testimony_gap.png",
+      "path": "outputs/silence/figures/fig5_testimony_gap.png",
+      "description": "Testimony gap, same-sex vs comparison groups, per period",
+      "mediatype": "image/png",
+      "bytes": 94638,
+      "hash": "sha256:250c11577926d2e768ff8b5b3b05926d6c86bc7e56f96b74368a9a8045b02b7e"
+    },
+    {
+      "name": "outputs-silence-figures-fig5b_length_ratio.png",
+      "path": "outputs/silence/figures/fig5b_length_ratio.png",
+      "description": "Length ratio, same-sex vs trials with a not-guilty plea, per period",
+      "mediatype": "image/png",
+      "bytes": 113039,
+      "hash": "sha256:a81666cec4e41521fa67717bda4a27a978326f2992dda629d7e3d318eec66c75"
+    },
+    {
+      "name": "outputs-silence-figures-fig6_charge_naming.png",
+      "path": "outputs/silence/figures/fig6_charge_naming.png",
+      "description": "How same-sex charges were named, per period",
+      "mediatype": "image/png",
+      "bytes": 94818,
+      "hash": "sha256:c2029f3bf148a58129d6c054f58f24015cd47fc13c5683069644469fe2bb91fd"
+    },
+    {
+      "name": "outputs-silence-figures-fig6b_charge_naming_flags.png",
+      "path": "outputs/silence/figures/fig6b_charge_naming_flags.png",
+      "description": "Naming flags per period",
+      "mediatype": "image/png",
+      "bytes": 180867,
+      "hash": "sha256:68884fd57f15130bd6939b83ce0d2a513b49972623bf04863ff96f24f41fe2e0"
+    },
+    {
+      "name": "outputs-silence-figures-fig7_object_a_preview.png",
+      "path": "outputs/silence/figures/fig7_object_A_preview.png",
+      "description": "Preview of Object A, the volume-of-voice column",
+      "mediatype": "image/png",
+      "bytes": 105255,
+      "hash": "sha256:6b95ea1f0c975d1dde416aca07d851b465c122f06e3d56ea92f93db847cbbdd5"
+    },
+    {
+      "name": "outputs-silence-figures-fig7b_object_a_skirt_preview.png",
+      "path": "outputs/silence/figures/fig7b_object_A_skirt_preview.png",
+      "description": "Preview of Object A with the 45° support-free skirt",
+      "mediatype": "image/png",
+      "bytes": 118765,
+      "hash": "sha256:5ee9e3d61db66a65c3dca25e9c72219f09511f01df021e5af7de5b838315aca4"
+    },
+    {
+      "name": "outputs-silence-figures-fig7c_object_a2_preview.png",
+      "path": "outputs/silence/figures/fig7c_object_A2_preview.png",
+      "description": "Preview of Object A2, the testimony column",
+      "mediatype": "image/png",
+      "bytes": 116460,
+      "hash": "sha256:4e2d828eb357a4e13941448f818968b4c54a4ace9ad835e688bba7f2609f10f4"
+    },
+    {
+      "name": "outputs-silence-figures-fig7d_object_a3_preview.png",
+      "path": "outputs/silence/figures/fig7d_object_A3_preview.png",
+      "description": "Preview of Object A3, the support-free testimony column",
+      "mediatype": "image/png",
+      "bytes": 87557,
+      "hash": "sha256:1837dd4ee71a092f07f7ace222c17a7b588def278cea63db3b1173d3792f193d"
+    },
+    {
+      "name": "outputs-silence-figures-fig7e_object_a_variants.png",
+      "path": "outputs/silence/figures/fig7e_object_A_variants.png",
+      "description": "Previews of every Object A variant (A, A with skirt, A2, A3; single piece and multi-part)",
+      "mediatype": "image/png",
+      "bytes": 584485,
+      "hash": "sha256:c1abc2d9b34441d789399c8c6553c223e49b9cb592f6fd343f5c1d5ac191a3b3"
+    },
+    {
+      "name": "outputs-silence-figures-fig8_object_b_preview.png",
+      "path": "outputs/silence/figures/fig8_object_B_preview.png",
+      "description": "Preview of Object B, the type blocks",
+      "mediatype": "image/png",
+      "bytes": 233194,
+      "hash": "sha256:6a35f1ee36d26ffcb3561302290794b5a2225cdd8c65072d9523209f3b52f731"
+    },
+    {
+      "name": "outputs-silence-figures-fig9_object_c_preview.png",
+      "path": "outputs/silence/figures/fig9_object_C_preview.png",
+      "description": "Preview of Object C, the void relief",
+      "mediatype": "image/png",
+      "bytes": 161024,
+      "hash": "sha256:e950f8e971a54e211ee87b70b2ecd46f73469938b8218b548cfdd62159bef09f"
+    },
+    {
+      "name": "outputs-silence-summary.md",
+      "path": "outputs/silence/summary.md",
+      "description": "Headline numbers from notebooks/02_silence_analysis.ipynb",
+      "mediatype": "text/markdown",
+      "bytes": 917,
+      "hash": "sha256:ffeaa23ca2d5d0c4cad4887dac550d6ad763eaaf0b84e602b4d01b1a91afb91e"
+    },
+    {
+      "name": "outputs-silence-tables-change_points.csv",
+      "path": "outputs/silence/tables/change_points.csv",
+      "description": "Change-point year for printed testimony, per group, with resampling interval",
+      "mediatype": "text/csv",
+      "bytes": 278,
+      "hash": "sha256:83087e62fc5394217b3f23c0d52d0768465556d99ec9b56416cde21dea7e8dee",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Comparison group: Same-sex, Other sexual, Non-sexual (see notebooks/02_silence_analysis.ipynb, section 2)"
+          },
+          {
+            "name": "trials",
+            "type": "integer",
+            "description": "Number of trials"
+          },
+          {
+            "name": "break_year",
+            "type": "integer",
+            "description": "Estimated change-point year (minimum binomial deviance)"
+          },
+          {
+            "name": "interval_low",
+            "type": "integer",
+            "description": "2.5th percentile of the resampled change-point years"
+          },
+          {
+            "name": "interval_high",
+            "type": "integer",
+            "description": "97.5th percentile of the resampled change-point years"
+          },
+          {
+            "name": "testimony_before",
+            "type": "number",
+            "description": "Share with testimony before the change point"
+          },
+          {
+            "name": "testimony_after",
+            "type": "number",
+            "description": "Share with testimony after the change point"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-tables-charge_naming_by_period.csv",
+      "path": "outputs/silence/tables/charge_naming_by_period.csv",
+      "description": "How same-sex charges were named (explicit, redacted, euphemism, reference, none), share per period",
+      "mediatype": "text/csv",
+      "bytes": 317,
+      "hash": "sha256:a77a95210d29cff49b32c45c9856646643693c20f40504a2577a3705ec172d39",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "period",
+            "type": "integer",
+            "description": "Period label (start year, or start–end years)"
+          },
+          {
+            "name": "Named explicitly",
+            "type": "integer",
+            "description": "Charge names the offence (sodomy, buggery)"
+          },
+          {
+            "name": "Redacted (b—g—y)",
+            "type": "integer",
+            "description": "Charge names the offence with letters removed"
+          },
+          {
+            "name": "Euphemism",
+            "type": "integer",
+            "description": "Charge uses a euphemism (unnatural crime, abominable offence)"
+          },
+          {
+            "name": "Reference only (&c., like offence)",
+            "type": "integer",
+            "description": "Charge refers to the offence without naming it"
+          },
+          {
+            "name": "Not described",
+            "type": "integer",
+            "description": "Charge gives no description of the offence"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-tables-charge_naming_flags_by_period.csv",
+      "path": "outputs/silence/tables/charge_naming_flags_by_period.csv",
+      "description": "Independent naming flags per period (a charge can have several)",
+      "mediatype": "text/csv",
+      "bytes": 856,
+      "hash": "sha256:427dc747ee704d555f7211d031affe1120ccc85266d6afba5e539221a25a6c4d",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "period",
+            "type": "integer",
+            "description": "Period label (start year, or start–end years)"
+          },
+          {
+            "name": "has_explicit",
+            "type": "number",
+            "description": "Share of charges containing an explicit term"
+          },
+          {
+            "name": "has_euphemism",
+            "type": "number",
+            "description": "Share of charges containing a euphemism or moralising term"
+          },
+          {
+            "name": "has_redacted",
+            "type": "number",
+            "description": "Share of charges containing a redacted term"
+          },
+          {
+            "name": "has_reference",
+            "type": "number",
+            "description": "Share of charges containing a reference-only phrase"
+          },
+          {
+            "name": "explicit_with_euphemism",
+            "type": "number",
+            "description": "Share of charges containing both an explicit term and a euphemism"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "Number of trials"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-tables-guilty_plea_rate.csv",
+      "path": "outputs/silence/tables/guilty_plea_rate.csv",
+      "description": "Guilty-plea rate per group and decade",
+      "mediatype": "text/csv",
+      "bytes": 2409,
+      "hash": "sha256:1676051db81cbcac797d22de5b7a54c2c99246ac62dbcde310fa46174ce2b49f",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Comparison group: Same-sex, Other sexual, Non-sexual (see notebooks/02_silence_analysis.ipynb, section 2)"
+          },
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "Decade of the session (year rounded down to a multiple of 10)"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "Number of trials"
+          },
+          {
+            "name": "plea_rate",
+            "type": "number",
+            "description": "Share of trials ending in a guilty plea (full or partial)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-tables-keyness_charge_lines_pre_post_1785.csv",
+      "path": "outputs/silence/tables/keyness_charge_lines_pre_post_1785.csv",
+      "description": "Keyness of charge-line words, up to 1785 vs 1786–1884",
+      "mediatype": "text/csv",
+      "bytes": 10848,
+      "hash": "sha256:e16b58d3f2b136091c54c270e78dc8afce9141448bc12837975dae054c3efc5f",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "word",
+            "type": "string",
+            "description": "Word in the charge line"
+          },
+          {
+            "name": "earlier",
+            "type": "integer",
+            "description": "Count in the earlier period"
+          },
+          {
+            "name": "later",
+            "type": "integer",
+            "description": "Count in the later period"
+          },
+          {
+            "name": "per_1k_earlier",
+            "type": "number",
+            "description": "Frequency per 1,000 words, earlier period"
+          },
+          {
+            "name": "per_1k_later",
+            "type": "number",
+            "description": "Frequency per 1,000 words, later period"
+          },
+          {
+            "name": "G2",
+            "type": "number",
+            "description": "Log-likelihood keyness statistic (Dunning 1993)"
+          },
+          {
+            "name": "more_frequent",
+            "type": "string",
+            "description": "Period in which the word is relatively more frequent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-tables-length_ratio_vs_not_guilty_plea.csv",
+      "path": "outputs/silence/tables/length_ratio_vs_not_guilty_plea.csv",
+      "description": "Printed length of same-sex trials relative to trials with a not-guilty plea, same period (section 5b)",
+      "mediatype": "text/csv",
+      "bytes": 9669,
+      "hash": "sha256:109d6aaed72cfbfce76f8bd352f17faed1acffd9bae53a5eabe25b05607f790c",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "period",
+            "type": "string",
+            "description": "Period label (start year, or start–end years)"
+          },
+          {
+            "name": "start",
+            "type": "integer",
+            "description": "First year of the period"
+          },
+          {
+            "name": "same_sex_n",
+            "type": "integer",
+            "description": "Number of same-sex trials in the period"
+          },
+          {
+            "name": "comparison_n",
+            "type": "integer",
+            "description": "Number of comparison trials in the period"
+          },
+          {
+            "name": "same_sex",
+            "type": "number",
+            "description": "Value of the measure for same-sex trials"
+          },
+          {
+            "name": "comparison",
+            "type": "number",
+            "description": "Value of the measure for the comparison group"
+          },
+          {
+            "name": "gap",
+            "type": "number",
+            "description": "Same-sex minus comparison (for length: difference in mean log10 words)"
+          },
+          {
+            "name": "low",
+            "type": "number",
+            "description": "Lower bound of the 95% bootstrap interval for the gap"
+          },
+          {
+            "name": "high",
+            "type": "number",
+            "description": "Upper bound of the 95% bootstrap interval for the gap"
+          },
+          {
+            "name": "sample",
+            "type": "string",
+            "description": "Comparison set: 'Not-guilty plea', or 'Not-guilty plea, evidence heard' (no-evidence and unfit-to-plead trials removed)"
+          },
+          {
+            "name": "comparison_group",
+            "type": "string",
+            "description": "Group the same-sex trials are compared with"
+          },
+          {
+            "name": "ratio",
+            "type": "number",
+            "description": "Ratio of geometric-mean printed length, same-sex ÷ comparison"
+          },
+          {
+            "name": "ratio_low",
+            "type": "number",
+            "description": "Lower bound of the 95% bootstrap interval for the ratio"
+          },
+          {
+            "name": "ratio_high",
+            "type": "number",
+            "description": "Upper bound of the 95% bootstrap interval for the ratio"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-tables-naming_pre_post_1785.csv",
+      "path": "outputs/silence/tables/naming_pre_post_1785.csv",
+      "description": "Charge naming, up to 1785 vs 1786–1884 (counts)",
+      "mediatype": "text/csv",
+      "bytes": 155,
+      "hash": "sha256:9c7830800cd8603a19db72e0f64b44b279c48602b87e3a362df5130a32a867f9",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "row_0",
+            "type": "string",
+            "description": "Era: up to 1785, or 1786–1884"
+          },
+          {
+            "name": "Named explicitly",
+            "type": "integer",
+            "description": "Charge names the offence (sodomy, buggery)"
+          },
+          {
+            "name": "Redacted (b—g—y)",
+            "type": "integer",
+            "description": "Charge names the offence with letters removed"
+          },
+          {
+            "name": "Euphemism",
+            "type": "integer",
+            "description": "Charge uses a euphemism (unnatural crime, abominable offence)"
+          },
+          {
+            "name": "Reference only (&c., like offence)",
+            "type": "integer",
+            "description": "Charge refers to the offence without naming it"
+          },
+          {
+            "name": "Not described",
+            "type": "integer",
+            "description": "Charge gives no description of the offence"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-tables-omission_notices.csv",
+      "path": "outputs/silence/tables/omission_notices.csv",
+      "description": "Every trial with an editorial omission notice in a sexual-offence or bestiality trial",
+      "mediatype": "text/csv",
+      "bytes": 5549,
+      "hash": "sha256:6571d13b63aaa28b66b82356cc7c0dce08399fc1b7e7c039ae78d38c05e94265",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "trial_id",
+            "type": "string",
+            "description": "Old Bailey Online reference for the trial, e.g. t17260420-64 (t + session date YYYYMMDD + number)"
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of the session"
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Comparison group: Same-sex, Other sexual, Non-sexual (see notebooks/02_silence_analysis.ipynb, section 2)"
+          },
+          {
+            "name": "word_count",
+            "type": "integer",
+            "description": "Whitespace-separated tokens in the printed trial text"
+          },
+          {
+            "name": "notice",
+            "type": "string",
+            "description": "The omission notice with surrounding text"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-tables-post1885_charge_type.csv",
+      "path": "outputs/silence/tables/post1885_charge_type.csv",
+      "description": "Same-sex trials after 1885: gross indecency vs sodomy charges",
+      "mediatype": "text/csv",
+      "bytes": 425,
+      "hash": "sha256:501c9d9560a263f1dd872a672489706c6184abb3208a72868e1e91ef9417d0d9",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "charge_type",
+            "type": "string",
+            "description": "Gross indecency / indecency, or sodomy / buggery / 'abominable crime'"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "description": "Period label (start year, or start–end years)"
+          },
+          {
+            "name": "trials",
+            "type": "integer",
+            "description": "Number of trials"
+          },
+          {
+            "name": "contested",
+            "type": "integer",
+            "description": "Trials without a guilty plea"
+          },
+          {
+            "name": "testimony_contested",
+            "type": "number",
+            "description": "Share of contested trials with printed testimony"
+          },
+          {
+            "name": "median_words",
+            "type": "number",
+            "description": "Median printed words per trial"
+          },
+          {
+            "name": "guilty_plea",
+            "type": "number",
+            "description": "Share of trials ending in a guilty plea"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-tables-silence_by_decade_contested.csv",
+      "path": "outputs/silence/tables/silence_by_decade_contested.csv",
+      "description": "Testimony share, median length and omission notices per group and decade, contested trials",
+      "mediatype": "text/csv",
+      "bytes": 6461,
+      "hash": "sha256:acca96871755db3ba6ceebb151e92afc84462bdb8f9f04384f55d5316fc4e981",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Comparison group: Same-sex, Other sexual, Non-sexual (see notebooks/02_silence_analysis.ipynb, section 2)"
+          },
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "Decade of the session (year rounded down to a multiple of 10)"
+          },
+          {
+            "name": "n",
+            "type": "integer",
+            "description": "Number of trials"
+          },
+          {
+            "name": "testimony",
+            "type": "number",
+            "description": "Share of trials whose printed report includes witness testimony"
+          },
+          {
+            "name": "median_words",
+            "type": "number",
+            "description": "Median printed words per trial"
+          },
+          {
+            "name": "omission",
+            "type": "number",
+            "description": "Share of trials with an editorial omission notice (e.g. 'unfit for publication')"
+          },
+          {
+            "name": "ci_low",
+            "type": "number",
+            "description": "Lower bound of the 95% Wilson interval"
+          },
+          {
+            "name": "ci_high",
+            "type": "number",
+            "description": "Upper bound of the 95% Wilson interval"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-tables-testimony_gap_vs_non_sexual.csv",
+      "path": "outputs/silence/tables/testimony_gap_vs_non_sexual.csv",
+      "description": "Testimony share, same-sex minus contested non-sexual trials, per period",
+      "mediatype": "text/csv",
+      "bytes": 1304,
+      "hash": "sha256:d3581854dfe55a18248d2e0a7dab76093d626271fbf9abe647a1ddbd592d63eb",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "period",
+            "type": "string",
+            "description": "Period label (start year, or start–end years)"
+          },
+          {
+            "name": "start",
+            "type": "integer",
+            "description": "First year of the period"
+          },
+          {
+            "name": "same_sex_n",
+            "type": "integer",
+            "description": "Number of same-sex trials in the period"
+          },
+          {
+            "name": "comparison_n",
+            "type": "integer",
+            "description": "Number of comparison trials in the period"
+          },
+          {
+            "name": "same_sex",
+            "type": "number",
+            "description": "Value of the measure for same-sex trials"
+          },
+          {
+            "name": "comparison",
+            "type": "number",
+            "description": "Value of the measure for the comparison group"
+          },
+          {
+            "name": "gap",
+            "type": "number",
+            "description": "Same-sex minus comparison (for length: difference in mean log10 words)"
+          },
+          {
+            "name": "low",
+            "type": "number",
+            "description": "Lower bound of the 95% bootstrap interval for the gap"
+          },
+          {
+            "name": "high",
+            "type": "number",
+            "description": "Upper bound of the 95% bootstrap interval for the gap"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-tables-testimony_gap_vs_other_sexual.csv",
+      "path": "outputs/silence/tables/testimony_gap_vs_other_sexual.csv",
+      "description": "Testimony share, same-sex minus contested other sexual trials, per period",
+      "mediatype": "text/csv",
+      "bytes": 1248,
+      "hash": "sha256:5d6088bed03663aed047116abbd14a1504afd205fb99b20264ca044ccaace623",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "period",
+            "type": "string",
+            "description": "Period label (start year, or start–end years)"
+          },
+          {
+            "name": "start",
+            "type": "integer",
+            "description": "First year of the period"
+          },
+          {
+            "name": "same_sex_n",
+            "type": "integer",
+            "description": "Number of same-sex trials in the period"
+          },
+          {
+            "name": "comparison_n",
+            "type": "integer",
+            "description": "Number of comparison trials in the period"
+          },
+          {
+            "name": "same_sex",
+            "type": "number",
+            "description": "Value of the measure for same-sex trials"
+          },
+          {
+            "name": "comparison",
+            "type": "number",
+            "description": "Value of the measure for the comparison group"
+          },
+          {
+            "name": "gap",
+            "type": "number",
+            "description": "Same-sex minus comparison (for length: difference in mean log10 words)"
+          },
+          {
+            "name": "low",
+            "type": "number",
+            "description": "Lower bound of the 95% bootstrap interval for the gap"
+          },
+          {
+            "name": "high",
+            "type": "number",
+            "description": "Upper bound of the 95% bootstrap interval for the gap"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outputs-silence-tables-word_count_mann_whitney.csv",
+      "path": "outputs/silence/tables/word_count_mann_whitney.csv",
+      "description": "Printed length 1740–1785 vs 1786–1830 per group: medians, Mann-Whitney U, rank-biserial r",
+      "mediatype": "text/csv",
+      "bytes": 393,
+      "hash": "sha256:5f63b1f803ccb36387031617b9d8941858c971aef949f4acb80b460bd2b37895",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Comparison group: Same-sex, Other sexual, Non-sexual (see notebooks/02_silence_analysis.ipynb, section 2)"
+          },
+          {
+            "name": "n_pre",
+            "type": "integer",
+            "description": "Trials before the break (1740–1785)"
+          },
+          {
+            "name": "median_pre",
+            "type": "number",
+            "description": "Median printed words before the break"
+          },
+          {
+            "name": "iqr_pre",
+            "type": "string",
+            "description": "Interquartile range of printed words before the break"
+          },
+          {
+            "name": "n_post",
+            "type": "integer",
+            "description": "Trials after the break (1786–1830)"
+          },
+          {
+            "name": "median_post",
+            "type": "number",
+            "description": "Median printed words after the break"
+          },
+          {
+            "name": "iqr_post",
+            "type": "string",
+            "description": "Interquartile range of printed words after the break"
+          },
+          {
+            "name": "U",
+            "type": "number",
+            "description": "Mann-Whitney U statistic (after vs before)"
+          },
+          {
+            "name": "p_value",
+            "type": "number",
+            "description": "Two-sided p-value of the Mann-Whitney test"
+          },
+          {
+            "name": "rank_biserial",
+            "type": "number",
+            "description": "Rank-biserial correlation (−1: every later trial shorter; +1: every later trial longer)"
+          }
+        ]
+      }
+    }
+  ]
+}
